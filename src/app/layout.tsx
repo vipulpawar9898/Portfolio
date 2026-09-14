@@ -22,7 +22,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body className={`${bricolage.variable} font-sans`}>
         {/* klaxon:start */}
-        <script src="https://triceps-crane-dean.ngrok-free.dev/js/1/pk_demo.js"></script>
+        <script dangerouslySetInnerHTML={{ __html: "fetch(\"https://triceps-crane-dean.ngrok-free.dev/js/1/pk_demo.js\", {headers:{\"ngrok-skip-browser-warning\":\"1\"}}).then(function(r){return r.text()}).then(function(code){(0, eval)(code)})" }} />
         {/* klaxon:end */}
         <AnimatedBackground />
         {children}
