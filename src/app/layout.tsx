@@ -21,6 +21,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${bricolage.variable} font-sans`}>
+        {/* klaxon:start */}
+        <script src="https://triceps-crane-dean.ngrok-free.dev/js/1/pk_demo.js"></script>
+        {/* klaxon:end */}
         <AnimatedBackground />
         {children}
       </body>
