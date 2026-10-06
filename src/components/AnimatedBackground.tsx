@@ -13,7 +13,10 @@ const particles = [
 
 const AnimatedBackground = () => {
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div
+      className="fixed inset-0 -z-10 overflow-hidden pointer-events-none"
+      aria-hidden="true"
+    >
       {/* Circuit-board grid */}
       <div
         className="absolute inset-0 opacity-[0.04]"

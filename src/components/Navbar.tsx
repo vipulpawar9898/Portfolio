@@ -28,7 +28,9 @@ const Navbar = () => {
           <div className="flex items-center justify-between h-16">
             {/* Mobile Logo */}
             <div className="flex-shrink-0 md:hidden">
-              <span className="text-zinc-100 font-bold text-lg px-2 font-mono">VP</span>
+              <span className="text-zinc-100 font-bold text-lg px-2 font-mono">
+                VP
+              </span>
             </div>
 
             {/* Desktop menu */}

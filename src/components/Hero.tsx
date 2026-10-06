@@ -47,9 +47,9 @@ const Hero = () => {
           className="max-w-2xl mx-auto"
         >
           <p className="text-xl text-zinc-400 mb-2">
-            Expanding the boundaries of intelligence and automation. I
-            architect advanced LLM workflows and autonomous agents to help
-            brands scale with speed and precision.
+            Expanding the boundaries of intelligence and automation. I architect
+            advanced LLM workflows and autonomous agents to help brands scale
+            with speed and precision.
           </p>
           <span className="block mt-6 text-base text-zinc-500 font-medium">
             Get to know me by scrolling down!
@@ -80,7 +80,9 @@ const Hero = () => {
           >
             <div className="flex items-center gap-3">
               <div className="w-2 h-2 rounded-full bg-zinc-300 animate-pulse" />
-              <span className="relative z-10">Talk to Vipul&apos;s Assistant</span>
+              <span className="relative z-10">
+                Talk to Vipul&apos;s Assistant
+              </span>
             </div>
             <motion.div
               className="absolute inset-0 bg-white/10"

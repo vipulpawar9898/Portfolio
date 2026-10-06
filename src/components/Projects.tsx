@@ -4,37 +4,65 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-const projects = [
+interface Project {
+  title: string;
+  description: string;
+  image: string;
+  link?: string;
+  tags: string[];
+}
+
+const projects: Project[] = [
   {
-    title: "CodeOn",
+    title: "Ensemble",
     description:
-      "A powerful AI coding assistant built with CodeLlama, Ollama, and Streamlit that provides intelligent code analysis, real-time execution, and comprehensive programming guidance.",
-    image: "/screenshots/CodeOn.png",
-    link: "https://codeon.streamlit.app ",
-    tags: ["AI", "CodeLlama", "Streamlit", "Python"],
+      "An autonomous developer workspace platform that coordinates multiple AI coding agents simultaneously across isolated Git worktrees with zero merge conflicts. Built with FastAPI and React, featuring real-time Redis streaming, self-healing background runners, multi-tenant OAuth, and all-in-one containerized deployment.",
+    image: "/screenshots/ensemble.png",
+    link: "https://ensemble-2.onrender.com",
+    tags: [
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Redis",
+      "Docker",
+      "Git Worktrees",
+    ],
   },
   {
-    title: "Finsight",
+    title: "Reviewly",
     description:
-      "Finsight is an AI-powered personal finance tracker built with Streamlit and Python. Features user authentication, expense/income logging, interactive charts, and FinBot - an AI assistant using Cohere for budgeting advice. Uses SQLite databases and Plotly visualizations for secure, multi-user financial management.",
-    image: "/screenshots/finsight.png",
-    link: "https://finsight1104.streamlit.app",
-    tags: ["Python", "Streamlit", "SQLite", "Cohere AI", "Plotly", "LangChain"],
+      "A privacy-first, zero-trust AI pull request reviewer triggered via GitHub Actions that provides high-precision inline PR feedback without storing repository credentials. Features a 2-stage verified LLM pipeline (84–86% precision), active maintainer feedback loops, secret redaction, and SSRF/DNS-rebinding protection.",
+    image: "/screenshots/reviewly.png",
+    link: "https://reviewly-api.onrender.com",
+    tags: [
+      "FastAPI",
+      "React",
+      "PostgreSQL",
+      "Redis",
+      "GitHub Actions",
+      "Docker",
+    ],
   },
   {
-    title: "PolyNote",
+    title: "Klaxon",
     description:
-      "An intelligent meeting summarization tool that uses AI to transcribe, analyze, and generate concise summaries of meetings, making it easier to capture and share key points.",
-    image: "/screenshots/PolyNote.png",
-    link: "https://polynote.streamlit.app/ ",
-    tags: ["Python", "FastAPI", "Streamlit", "AssemblyAI", "Groq LLM", "LangChain"],
+      "A high-throughput, developer-first error tracking and observability platform built as a lightweight, privacy-focused alternative to Sentry. Features sub-5ms ingest, stack trace fingerprinting to collapse thousands of cascading crashes into unified issues, spam-proof alert cooldowns, SSRF-hardened webhooks, and LLM triage.",
+    image: "/screenshots/klaxon.png",
+    link: "https://klaxon-app-vippawar.onrender.com",
+    tags: [
+      "FastAPI",
+      "React 19",
+      "PostgreSQL",
+      "Docker",
+      "Gemini",
+      "Tailwind CSS",
+    ],
   },
   {
     title: "X Post Agent",
     description:
       "An intelligent social media automation agent that manages X (Twitter) posts, schedules content, analyzes engagement, and optimizes posting strategies for maximum reach and impact.",
     image: "/screenshots/Xpostagent.png",
-    link: "https://github.com/vippawar1104/X-Post-agent-",
     tags: ["n8n", "Social Media", "Automation", "X/Twitter"],
   },
   {
@@ -42,7 +70,6 @@ const projects = [
     description:
       "A sophisticated conversational AI that uses Retrieval-Augmented Generation to provide accurate, context-aware responses by retrieving relevant information from knowledge bases.",
     image: "/screenshots/RAGagent.png",
-    link: "https://github.com/vippawar1104/RAG-agent-",
     tags: ["n8n", "RAG", "AI", "Chatbot"],
   },
   {
@@ -50,7 +77,6 @@ const projects = [
     description:
       "An automated research assistant that uses Eleven Labs API to gather, analyze, and synthesize information from multiple sources, providing comprehensive insights and data-driven recommendations with vocal responses to questions.",
     image: "/screenshots/Researchagent.png",
-    link: "https://github.com/vippawar1104/Research-agent-",
     tags: ["n8n", "Eleven Labs", "Automation", "AI"],
   },
 ];
@@ -158,27 +184,29 @@ const Projects = () => {
                       </span>
                     ))}{" "}
                 </div>
-                <Link
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-zinc-400 hover:text-zinc-400 font-medium transition-all duration-300 hover:scale-105 hover:-translate-y-1 group/link"
-                >
-                  View Project{" "}
-                  <svg
-                    className="w-4 h-4 ml-2 transform group-hover/link:translate-x-1 transition-transform duration-300"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+                {project.link && (
+                  <Link
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center text-zinc-400 hover:text-zinc-400 font-medium transition-all duration-300 hover:scale-105 hover:-translate-y-1 group/link"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M14 5l7 7m0 0l-7 7m7-7H3"
-                    />
-                  </svg>
-                </Link>
+                    View Project{" "}
+                    <svg
+                      className="w-4 h-4 ml-2 transform group-hover/link:translate-x-1 transition-transform duration-300"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M14 5l7 7m0 0l-7 7m7-7H3"
+                      />
+                    </svg>
+                  </Link>
+                )}
               </div>
             </motion.div>
           ))}{" "}
