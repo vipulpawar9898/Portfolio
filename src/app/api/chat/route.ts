@@ -19,10 +19,10 @@ Instructions:
 
 export async function POST(req: Request) {
   try {
-    const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+    const GROQ_API_KEY = process.env.GROQ_API_KEY;
 
-    if (!GEMINI_API_KEY) {
-      console.error("GEMINI_API_KEY is not configured");
+    if (!GROQ_API_KEY) {
+      console.error("GROQ_API_KEY is not configured");
       return NextResponse.json(
         { error: "API key not configured. Please contact the administrator." },
         { status: 500 },
@@ -32,53 +32,47 @@ export async function POST(req: Request) {
     const { message, context } = await req.json();
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent",
+      "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-goog-api-key": GEMINI_API_KEY,
+          Authorization: `Bearer ${GROQ_API_KEY}`,
         },
         body: JSON.stringify({
-          system_instruction: {
-            parts: [
-              { text: `${SYSTEM_PROMPT}\n\nCONTEXT FROM WEBSITE:\n${context}` },
-            ],
-          },
-          contents: [
+          model: "openai/gpt-oss-20b",
+          messages: [
             {
-              role: "user",
-              parts: [{ text: message }],
+              role: "system",
+              content: `${SYSTEM_PROMPT}\n\nCONTEXT FROM WEBSITE:\n${context}`,
             },
+            { role: "user", content: message },
           ],
-          generationConfig: {
-            temperature: 0.7,
-            // gemini-3.6-flash spends part of this budget on internal
-            // "thinking" tokens before writing the visible answer, so
-            // this needs real headroom or longer replies get cut off
-            // mid-sentence.
-            maxOutputTokens: 2048,
-          },
+          temperature: 0.7,
+          // gpt-oss is a reasoning model: part of this budget goes to
+          // internal reasoning tokens before the visible answer, so it
+          // needs headroom or replies get cut off mid-sentence.
+          max_tokens: 2048,
         }),
       },
     );
 
     if (!response.ok) {
       const errorData = await response.json();
-      console.error("Gemini API Error:", errorData);
+      console.error("Groq API Error:", errorData);
       return NextResponse.json(
         {
-          error: `Gemini API error: ${errorData.error?.message || "Unknown error"}`,
+          error: `Groq API error: ${errorData.error?.message || "Unknown error"}`,
         },
         { status: response.status },
       );
     }
 
     const data = await response.json();
-    const content = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const content = data?.choices?.[0]?.message?.content;
 
     if (!content) {
-      console.error("Invalid response from Gemini API:", data);
+      console.error("Invalid response from Groq API:", data);
       return NextResponse.json(
         { error: "Invalid response from AI service" },
         { status: 500 },

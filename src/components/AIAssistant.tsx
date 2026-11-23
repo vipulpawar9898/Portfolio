@@ -271,7 +271,7 @@ const AIAssistant = () => {
                 </button>
               </div>
               <p className="text-[10px] text-zinc-600 mt-3 text-center uppercase tracking-widest font-bold">
-                Powered by Google Gemini
+                Powered by Groq
               </p>
             </div>
           </motion.div>

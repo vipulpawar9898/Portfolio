@@ -98,7 +98,7 @@ const Hero = () => {
             />
           </button>
           <a
-            href="https://drive.google.com/file/d/18fx-LA23JEDeRCDj0T4DKXDUd_APAdwI/view?usp=sharing"
+            href="https://drive.google.com/file/d/1qRYfL2Vlq_5JZAQ1-dZbTuhk5yTi92zR/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center justify-center gap-2 px-10 py-5 liquid-glass-accent text-zinc-200 rounded-full font-bold overflow-hidden transition-all duration-300 hover:shadow-white/10 hover:scale-105 hover:-translate-y-1 border border-zinc-700"
