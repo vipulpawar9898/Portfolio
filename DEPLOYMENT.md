@@ -1,54 +1,32 @@
-# Vercel Deployment Instructions
+# Deployment Guide (Vercel)
 
-## Quick Deploy to Vercel
+## 1. Import the project
 
-### Step 1: Import Project to Vercel
-1. Go to [Vercel Dashboard](https://vercel.com/dashboard)
-2. Click **"Add New Project"**
-3. Select **Import Git Repository**
-4. Choose `vippawar1104/Portfolio` from GitHub
-5. Vercel will auto-detect Next.js configuration
+1. Go to https://vercel.com/new and import this repository.
+2. Set **Application Preset** to **Next.js**. Leave the build, output and install commands at their defaults.
 
-### Step 2: Add Environment Variable
-**IMPORTANT:** Before deploying, add your Gemini API key:
+## 2. Add the API key
 
-1. In the Vercel project settings, go to **"Environment Variables"**
-2. Add the following variable:
-   - **Key:** `GEMINI_API_KEY`
-   - **Value:** `[Your Gemini API Key from https://aistudio.google.com/apikey]`
-   - **Environment:** Production, Preview, and Development
+**IMPORTANT:** The AI assistant will not work without this.
 
-**Note:** Get your API key from https://aistudio.google.com/apikey
+1. In the project settings, open **Environment Variables**.
+2. Add:
+   - **Key:** `GROQ_API_KEY`
+   - **Value:** your key from https://console.groq.com/keys
+3. Apply it to Production (and Preview if you want).
 
-### Step 3: Deploy
-1. Click **"Deploy"**
-2. Vercel will build and deploy your portfolio
-3. Your portfolio will be live at: `https://your-project.vercel.app`
+## 3. Deploy
 
-## Alternative: Using Vercel CLI
+Click **Deploy**. If you add or change the variable after a deployment exists, redeploy so it takes effect.
+
+## 4. Verify
+
+Open the live site, click the AI assistant, and ask a question. If you see an error mentioning the API key, check that `GROQ_API_KEY` is set and that you redeployed after adding it.
+
+## Local development
 
 ```bash
-# Install Vercel CLI (if not already installed)
-npm i -g vercel
-
-# Login to Vercel
-vercel login
-
-# Deploy to production
-vercel --prod
-
-# When prompted, add the environment variable in the Vercel dashboard
+cp .env.example .env.local   # then set GROQ_API_KEY
+npm install
+npm run dev
 ```
-
-## After Deployment
-
-Your AI Assistant chatbot will work with the Gemini API key configured in Vercel environment variables.
-
-**GitHub Repo:** https://github.com/vippawar1104/Portfolio
-
-## Portfolio Features Deployed:
-✅ Dark theme with radial gradient background
-✅ Liquid-glass effects
-✅ Comprehensive experience details
-✅ Updated skills (removed Flutter/Dart, added Streamlit/FastAPI)
-✅ AI Assistant powered by Google Gemini
