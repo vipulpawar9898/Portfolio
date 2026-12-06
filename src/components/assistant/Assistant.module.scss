@@ -1,0 +1,74 @@
+@use "../breakpoints.scss" as breakpoints;
+
+.launcher {
+  position: fixed;
+  right: var(--static-space-24);
+  bottom: calc(var(--static-space-24) + env(safe-area-inset-bottom, 0px));
+  z-index: 9;
+}
+
+.panel {
+  position: fixed;
+  right: var(--static-space-24);
+  bottom: calc(var(--static-space-24) + env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  width: min(26rem, calc(100vw - 2 * var(--static-space-16)));
+  height: min(36rem, calc(100dvh - 7rem));
+  backdrop-filter: blur(1rem);
+}
+
+.messages {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bubble {
+  max-width: 85%;
+  word-wrap: break-word;
+
+  p {
+    margin: 0 0 0.5rem;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+  ul,
+  ol {
+    margin: 0 0 0.5rem;
+    padding-left: 1.25rem;
+  }
+  a {
+    color: var(--brand-on-background-medium);
+    text-decoration: underline;
+  }
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 0.5rem 0;
+  }
+  th,
+  td {
+    border: 1px solid var(--neutral-alpha-medium);
+    padding: 0.25rem 0.5rem;
+    text-align: left;
+  }
+}
+
+// On small screens the template's nav sits at the bottom, so lift the
+// launcher above it and let the panel take the width of the screen.
+@media (max-width: breakpoints.$s) {
+  .launcher {
+    right: var(--static-space-16);
+    bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .panel {
+    right: var(--static-space-8);
+    left: var(--static-space-8);
+    width: auto;
+    bottom: calc(var(--static-space-8) + env(safe-area-inset-bottom, 0px));
+    height: min(36rem, calc(100dvh - 1rem));
+  }
+}

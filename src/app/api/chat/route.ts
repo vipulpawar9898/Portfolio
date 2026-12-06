@@ -1,21 +1,59 @@
 import { NextResponse } from "next/server";
+import { isValidElement, type ReactNode } from "react";
+import { about, home, person, social } from "@/resources";
+import { getPosts } from "@/utils/utils";
 
-const SYSTEM_PROMPT = `You are the Personal AI Assistant for Vipul Pawar, a high-impact AI Engineer specialized in Voice AI, GraphRAG, and Scalable AI Architecture.
+/** Flattens the JSX used in content.tsx into plain text. */
+function toText(node: ReactNode): string {
+  if (node === null || node === undefined || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(toText).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) return toText(node.props.children);
+  return "";
+}
 
-About Vipul:
-- Headline: AI Engineer @AcceleratorX | AI & Machine Learning Enthusiast.
-- Education: Final Year B.Tech in Electronics and Communication Engineering from IIIT Nagpur (2022-2026).
-- Current Role: AI Engineer Intern at AcceleratorX (July 2025 - Present).
-- Location: Based in Bhopal, Madhya Pradesh | Working in Bengaluru, KA.
-- Focus: Voice AI pipelines, GraphRAG, Hybrid Vector DBs, and Scalable AI Architecture.
-- Contact: vipulpawar81077@gmail.com | LinkedIn: https://www.linkedin.com/in/vipul-pawar-1104vip/
-- LeetCode: https://leetcode.com/u/vipulpawar1104/ (100+ problems solved, strong DSA fundamentals)
+/** Site content the assistant is allowed to answer from (same source the pages render). */
+function buildContext(): string {
+  const lines: string[] = [];
+  lines.push(`[HOME]\n${toText(home.headline)}\n${toText(home.subline)}`);
+  lines.push(`[ABOUT]\n${toText(about.intro.description)}`);
+  lines.push(
+    `[EXPERIENCE]\n${about.work.experiences
+      .map(
+        (e) =>
+          `${e.company} | ${e.role} | ${e.timeframe}\n${e.achievements.map((a) => `- ${toText(a)}`).join("\n")}`,
+      )
+      .join("\n\n")}`,
+  );
+  lines.push(
+    `[EDUCATION]\n${about.studies.institutions.map((i) => `${i.name}: ${toText(i.description)}`).join("\n")}`,
+  );
+  if (about.achievements?.display) {
+    lines.push(
+      `[ACHIEVEMENTS]\n${about.achievements.items.map((i) => `- ${i.name}, ${toText(i.description)}`).join("\n")}`,
+    );
+  }
+  lines.push(
+    `[SKILLS]\n${about.technical.skills.map((s) => `${s.title}: ${(s.tags ?? []).map((t) => t.name).join(", ")}`).join("\n")}`,
+  );
+  const projects = getPosts(["src", "app", "work", "projects"]);
+  lines.push(
+    `[PROJECTS]\n${projects
+      .map((p) => `${p.metadata.title}: ${p.metadata.summary}${p.metadata.link ? ` Live: ${p.metadata.link}` : ""}`)
+      .join("\n")}`,
+  );
+  lines.push(`[LINKS]\n${social.map((s) => `${s.name}: ${s.link}`).join("\n")}`);
+  return lines.join("\n\n");
+}
+
+const SYSTEM_PROMPT = `You are the Personal AI Assistant for ${person.name}, an ${person.role} based in ${person.city ?? "India"}.
 
 Instructions:
-1. Use **Markdown** formatting for all responses. Utilize bold text, lists, and tables where appropriate to make information scannable and professional.
-2. Answer questions about Vipul based on the provided context and the personal info above.
-3. If information is missing, politely suggest contacting Vipul via email or LinkedIn.
-4. Maintain a professional, concise, and enthusiastic tone.`;
+1. Use **Markdown** formatting. Use bold text and short lists where they help; keep answers concise.
+2. Answer questions about ${person.firstName} using only the website content below. Never invent numbers, dates or claims.
+3. Do not mention CGPA or grades.
+4. If information is missing, politely suggest contacting ${person.firstName} via email (${person.email}) or LinkedIn.
+5. Maintain a professional, concise and friendly tone.`;
 
 export async function POST(req: Request) {
   try {
@@ -29,41 +67,39 @@ export async function POST(req: Request) {
       );
     }
 
-    const { message, context } = await req.json();
+    const { message } = await req.json();
+    if (typeof message !== "string" || !message.trim()) {
+      return NextResponse.json({ error: "Empty message" }, { status: 400 });
+    }
 
-    const response = await fetch(
-      "https://api.groq.com/openai/v1/chat/completions",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${GROQ_API_KEY}`,
-        },
-        body: JSON.stringify({
-          model: "openai/gpt-oss-20b",
-          messages: [
-            {
-              role: "system",
-              content: `${SYSTEM_PROMPT}\n\nCONTEXT FROM WEBSITE:\n${context}`,
-            },
-            { role: "user", content: message },
-          ],
-          temperature: 0.7,
-          // gpt-oss is a reasoning model: part of this budget goes to
-          // internal reasoning tokens before the visible answer, so it
-          // needs headroom or replies get cut off mid-sentence.
-          max_tokens: 2048,
-        }),
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${GROQ_API_KEY}`,
       },
-    );
+      body: JSON.stringify({
+        model: "openai/gpt-oss-20b",
+        messages: [
+          {
+            role: "system",
+            content: `${SYSTEM_PROMPT}\n\nWEBSITE CONTENT:\n${buildContext()}`,
+          },
+          { role: "user", content: message.slice(0, 2000) },
+        ],
+        temperature: 0.7,
+        // gpt-oss is a reasoning model: part of this budget goes to
+        // internal reasoning tokens before the visible answer, so it
+        // needs headroom or replies get cut off mid-sentence.
+        max_tokens: 2048,
+      }),
+    });
 
     if (!response.ok) {
-      const errorData = await response.json();
+      const errorData = await response.json().catch(() => ({}));
       console.error("Groq API Error:", errorData);
       return NextResponse.json(
-        {
-          error: `Groq API error: ${errorData.error?.message || "Unknown error"}`,
-        },
+        { error: `Groq API error: ${errorData.error?.message || "Unknown error"}` },
         { status: response.status },
       );
     }
@@ -73,10 +109,7 @@ export async function POST(req: Request) {
 
     if (!content) {
       console.error("Invalid response from Groq API:", data);
-      return NextResponse.json(
-        { error: "Invalid response from AI service" },
-        { status: 500 },
-      );
+      return NextResponse.json({ error: "Invalid response from AI service" }, { status: 500 });
     }
 
     return NextResponse.json({ content });

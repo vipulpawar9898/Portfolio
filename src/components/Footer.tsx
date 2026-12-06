@@ -1,23 +1,52 @@
-"use client";
-import { motion } from "framer-motion";
+import { Row, IconButton, SmartLink, Text } from "@once-ui-system/core";
+import { person, social } from "@/resources";
+import styles from "./Footer.module.scss";
 
-const Footer = () => {
+export const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="py-12 border-t border-white/5 bg-black/20 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-zinc-500 text-sm">
-            © {new Date().getFullYear()} Vipul Pawar. All rights reserved.
-          </p>
-        </motion.div>
-      </div>
-    </footer>
+    <Row as="footer" fillWidth padding="8" horizontal="center" s={{ direction: "column" }}>
+      <Row
+        className={styles.mobile}
+        maxWidth="m"
+        paddingY="8"
+        paddingX="16"
+        gap="16"
+        horizontal="between"
+        vertical="center"
+        s={{
+          direction: "column",
+          horizontal: "center",
+          align: "center",
+        }}
+      >
+        <Text variant="body-default-s" onBackground="neutral-strong">
+          <Text onBackground="neutral-weak">© {currentYear} /</Text>
+          <Text paddingX="4">{person.name}</Text>
+          <Text onBackground="neutral-weak">
+            {/* Usage of this template requires attribution. Please don't remove the link to Once UI unless you have a Pro license. */}
+            / Build your portfolio with{" "}
+            <SmartLink href="https://once-ui.com/products/magic-portfolio">Once UI</SmartLink>
+          </Text>
+        </Text>
+        <Row gap="16">
+          {social.map(
+            (item) =>
+              item.link && (
+                <IconButton
+                  key={item.name}
+                  href={item.link}
+                  icon={item.icon}
+                  tooltip={item.name}
+                  size="s"
+                  variant="ghost"
+                />
+              ),
+          )}
+        </Row>
+      </Row>
+      <Row height="80" hide s={{ hide: false }} />
+    </Row>
   );
 };
-
-export default Footer;
