@@ -5,13 +5,12 @@ Personal portfolio of Vipul Pawar, AI Engineer. Live: https://portfolio-main-mu-
 Built with Next.js and [Once UI](https://once-ui.com), based on the
 [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) template
 (CC BY-NC 4.0). Changes from the template: content replaced, blog and gallery
-disabled, an achievements section, project ordering and an AI assistant chat added.
+disabled, an achievements section and project ordering added.
 
 ## Run locally
 
 ```
 npm install
-cp .env.example .env   # add GROQ_API_KEY for the assistant
 npm run dev
 ```
 
@@ -25,7 +24,6 @@ npm run dev
 | Project cover images | `public/images/projects/` |
 | Avatar / share image | `public/images/avatar.jpg`, `public/images/og/home.jpg` |
 | Resume | `public/resume.pdf` |
-| AI assistant | `src/components/assistant/`, `src/app/api/chat/route.ts` |
 
 ## License
 

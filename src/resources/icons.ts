@@ -12,9 +12,6 @@ import {
   HiOutlineDocument,
   HiOutlineGlobeAsiaAustralia,
   HiOutlineRocketLaunch,
-  HiChatBubbleLeftRight,
-  HiXMark,
-  HiPaperAirplane,
 } from "react-icons/hi2";
 
 import {
@@ -65,9 +62,6 @@ export const iconLibrary = {
   arrowUpRightFromSquare: HiArrowTopRightOnSquare,
   document: HiOutlineDocument,
   rocket: HiOutlineRocketLaunch,
-  chat: HiChatBubbleLeftRight,
-  close: HiXMark,
-  send: HiPaperAirplane,
   javascript: SiJavascript,
   nextjs: SiNextdotjs,
   supabase: SiSupabase,
